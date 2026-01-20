@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard – UDHOGIX</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8fafc;
+    color: #333;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: white;
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+    padding: 30px 0;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar-header {
+    padding: 0 25px 30px;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 20px;
+}
+
+.sidebar-header .logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1f3ed8;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-header .logo i {
+    color: #1f3ed8;
+}
+
+.sidebar-header p {
+    color: #666;
+    font-size: 14px;
+    margin-top: 5px;
+    padding-left: 40px;
+}
+
+.sidebar-nav {
+    padding: 0 20px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    color: #555;
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.nav-item:hover {
+    background: #f0f7ff;
+    color: #1f3ed8;
+    transform: translateX(5px);
+}
+
+.nav-item.active {
+    background: #1f3ed8;
+    color: white;
+    font-weight: 600;
+}
+
+.nav-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.nav-text {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.nav-badge {
+    margin-left: auto;
+    background: #ff4757;
+    color: white;
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 20px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 30px 40px;
+    max-width: calc(100% - 260px);
+}
+
+/* TOP BAR */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 30px;
+}
+
+.page-title h1 {
+    font-size: 32px;
+    color: #1f3ed8;
+    margin-bottom: 5px;
+}
+
+.page-title p {
+    color: #666;
+    font-size: 16px;
+}
+
+.admin-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    position: relative;
+    width: 300px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    border: 2px solid #e0e0e0;
+    border-radius: 30px;
+    font-size: 15px;
+    transition: border-color 0.3s;
+}
+
+.search-box input:focus {
+    border-color: #1f3ed8;
+    outline: none;
+}
+
+.search-box i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.notification {
+    position: relative;
+    cursor: pointer;
+    font-size: 22px;
+    color: #555;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4757;
+    color: white;
+    font-size: 12px;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 30px;
+    background: #f8fafc;
+    transition: background 0.3s;
+}
+
+.admin-profile:hover {
+    background: #f0f7ff;
+}
+
+.admin-profile-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #1f3ed8;
+}
+
+.admin-profile-info h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.admin-profile-info p {
+    font-size: 12px;
+    color: #666;
+}
+
+/* DASHBOARD CARDS */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.dashboard-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+    cursor: pointer;
+    border: 1px solid #e8f4ff;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #1f3ed8;
+    margin-bottom: 20px;
+}
+
+.card-icon.users {
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    color: #2e7d32;
+}
+
+.card-icon.employers {
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    color: #f57c00;
+}
+
+.card-icon.jobs {
+    background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    color: #7b1fa2;
+}
+
+.card-icon.reports {
+    background: linear-gradient(135deg, #e8eaf6, #c5cae9);
+    color: #3949ab;
+}
+
+.card-content h3 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.card-content p {
+    color: #666;
+    font-size: 15px;
+}
+
+.card-trend {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.trend-up {
+    color: #2ecc71;
+}
+
+.trend-down {
+    color: #e74c3c;
+}
+
+/* TABLES */
+.table-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.table-container h2 {
+    color: #1f3ed8;
+    margin-bottom: 25px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.table-container h2 i {
+    font-size: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+thead {
+    background: #f8fafc;
+}
+
+th {
+    padding: 18px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #f0f0f0;
+    font-size: 15px;
+}
+
+td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+    font-size: 15px;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+.status-badge {
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-blocked {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-edit {
+    background: #3498db;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #2980b9;
+}
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+}
+
+.btn-approve {
+    background: #2ecc71;
+    color: white;
+}
+
+.btn-approve:hover {
+    background: #27ae60;
+}
+
+.btn-view {
+    background: #9b59b6;
+    color: white;
+}
+
+.btn-view:hover {
+    background: #8e44ad;
+}
+
+/* CHARTS SECTION */
+.charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.chart-container h3 {
+    color: #1f3ed8;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.chart-placeholder {
+    height: 300px;
+    background: linear-gradient(135deg, #f8fafc, #f0f7ff);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 18px;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.modal-content h2 {
+    color: #1f3ed8;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .sidebar {
+        width: 80px;
+    }
+    
+    .sidebar-header p,
+    .nav-text,
+    .nav-badge {
+        display: none;
+    }
+    
+    .sidebar-header .logo span {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 80px;
+        max-width: calc(100% - 80px);
+    }
+    
+    .nav-item {
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .charts-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 20px;
+    }
+    
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .admin-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        max-width: 100%;
+    }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dashboard-card, .table-container, .chart-container {
+    animation: fadeIn 0.5s ease-out;
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>UDHOGIX Admin</span>
+        </div>
+        <p>Admin Control Panel</p>
+    </div>
+    
+    <div class="sidebar-nav">
+        <a class="nav-item active" onclick="showSection('dashboard')">
+            <i class="fas fa-tachometer-alt"></i>
+            <span class="nav-text">Dashboard</span>
+        </a>
+        
+        <a class="nav-item" onclick="showSection('users')">
+            <i class="fas fa-users"></i>
+            <span class="nav-text">Users</span>
+            <span class="nav-badge">5</span>
+        </a>
+        
+        <a class="nav-item" onclick="showSection('employers')">
+            <i class="fas fa-building"></i>
+            <span class="nav-text">Employers</span>
+            <span class="nav-badge">2</span>
+        </a>
+        
+        <a class="nav-item" onclick="showSection('jobs')">
+            <i class="fas fa-briefcase"></i>
+            <span class="nav-text">Jobs</span>
+        </a>
+        
+        <a class="nav-item" onclick="showSection('reports')">
+            <i class="fas fa-flag"></i>
+            <span class="nav-text">Reports</span>
+            <span class="nav-badge">8</span>
+        </a>
+        
+        <a class="nav-item" onclick="showSection('analytics')">
+            <i class="fas fa-chart-bar"></i>
+            <span class="nav-text">Analytics</span>
+        </a>
+        
+        <a class="nav-item" onclick="showSection('settings')">
+            <i class="fas fa-cog"></i>
+            <span class="nav-text">Settings</span>
+        </a>
+        
+        <a class="nav-item" onclick="logout()" style="margin-top: 30px; color: #e74c3c;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span class="nav-text">Logout</span>
+        </a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="page-title">
+            <h1>Admin Dashboard</h1>
+            <p>Welcome back, System Administrator</p>
+        </div>
+        
+        <div class="admin-controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search users, jobs, reports...">
+            </div>
+            
+            <div class="notification">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">8</span>
+            </div>
+            
+            <div class="admin-profile" onclick="toggleAdminDropdown()">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" 
+                     alt="Admin" class="admin-profile-img">
+                <div class="admin-profile-info">
+                    <h4>Admin User</h4>
+                    <p>Super Administrator</p>
+                </div>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboardSection">
+        <!-- Dashboard Cards -->
+        <div class="dashboard-cards">
+            <div class="dashboard-card" onclick="showSection('users')">
+                <div class="card-icon users">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="card-content">
+                    <h3>1,245</h3>
+                    <p>Total Users</p>
+                    <div class="card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+12% this month</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card" onclick="showSection('employers')">
+                <div class="card-icon employers">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="card-content">
+                    <h3>89</h3>
+                    <p>Verified Employers</p>
+                    <div class="card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+5% this month</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card" onclick="showSection('jobs')">
+                <div class="card-icon jobs">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="card-content">
+                    <h3>342</h3>
+                    <p>Active Jobs</p>
+                    <div class="card-trend trend-down">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>-3% this week</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-card" onclick="showSection('reports')">
+                <div class="card-icon reports">
+                    <i class="fas fa-flag"></i>
+                </div>
+                <div class="card-content">
+                    <h3>28</h3>
+                    <p>Pending Reports</p>
+                    <div class="card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+8% today</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Users Table -->
+        <div class="table-container">
+            <h2><i class="fas fa-users"></i> Recent Users</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Joined Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#USR001</td>
+                            <td>Rahul Sharma</td>
+                            <td>rahul.sharma@example.com</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>2024-01-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewUserDetails('USR001')">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteUser('USR001')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#USR002</td>
+                            <td>Priya Patel</td>
+                            <td>priya.patel@example.com</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>2024-01-18</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-approve" onclick="approveUser('USR002')">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteUser('USR002')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#USR003</td>
+                            <td>Amit Kumar</td>
+                            <td>amit.kumar@example.com</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>2024-01-10</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view" onclick="viewUserDetails('USR003')">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                    <button class="btn-action btn-delete" onclick="deleteUser('USR003')">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Charts Section -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>User Registration Trend</h3>
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-line" style="font-size: 40px; margin-right: 15px;"></i>
+                    Monthly User Registration Chart
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <h3>Job Postings Analytics</h3>
+                <div class="chart-placeholder">
+                    <i class="fas fa-chart-pie" style="font-size: 40px; margin-right: 15px;"></i>
+                    Job Categories Distribution
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- USERS SECTION (Hidden by default) -->
+    <div id="usersSection" style="display: none;">
+        <div class="table-container">
+            <h2><i class="fas fa-users"></i> All Users</h2>
+            <div style="margin-bottom: 20px;">
+                <button class="btn-action btn-approve" onclick="exportUsers()">
+                    <i class="fas fa-download"></i> Export Users
+                </button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- EMPLOYERS SECTION (Hidden by default) -->
+    <div id="employersSection" style="display: none;">
+        <div class="table-container">
+            <h2><i class="fas fa-building"></i> Employer Management</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company ID</th>
+                            <th>Company Name</th>
+                            <th>Contact Person</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Jobs Posted</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#CMP001</td>
+                            <td>Tech Solutions Inc.</td>
+                            <td>Rajesh Kumar</td>
+                            <td>rajesh@techsolutions.com</td>
+                            <td><span class="status-badge status-active">Verified</span></td>
+                            <td>24</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-view">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action btn-edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn-action btn-delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CMP002</td>
+                            <td>Digital Innovations</td>
+                            <td>Meera Singh</td>
+                            <td>meera@digitalinnov.com</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>12</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action btn-approve">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    <button class="btn-action btn-delete">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL FOR USER DETAILS -->
+<div class="modal-overlay" id="userModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeUserModal()">×</button>
+        <h2>User Details</h2>
+        <div id="userModalContent">
+            <!-- User details will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<script>
+// Sample user data
+const usersData = [
+    { id: "USR001", name: "Rahul Sharma", email: "rahul.sharma@example.com", phone: "+91 9876543210", status: "active", joined: "2024-01-15" },
+    { id: "USR002", name: "Priya Patel", email: "priya.patel@example.com", phone: "+91 9876543211", status: "pending", joined: "2024-01-18" },
+    { id: "USR003", name: "Amit Kumar", email: "amit.kumar@example.com", phone: "+91 9876543212", status: "active", joined: "2024-01-10" },
+    { id: "USR004", name: "Sneha Reddy", email: "sneha.reddy@example.com", phone: "+91 9876543213", status: "active", joined: "2024-01-05" },
+    { id: "USR005", name: "Vikram Singh", email: "vikram.singh@example.com", phone: "+91 9876543214", status: "blocked", joined: "2024-01-12" }
+];
+
+// Initialize users table
+function loadUsersTable() {
+    const tbody = document.getElementById('usersTableBody');
+    tbody.innerHTML = '';
+    
+    usersData.forEach(user => {
+        const statusClass = user.status === 'active' ? 'status-active' : 
+                          user.status === 'pending' ? 'status-pending' : 'status-blocked';
+        const statusText = user.status === 'active' ? 'Active' : 
+                          user.status === 'pending' ? 'Pending' : 'Blocked';
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>#${user.id}</td>
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+            <td>${user.phone}</td>
+            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+            <td>
+                <div class="action-buttons">
+                    <button class="btn-action btn-view" onclick="viewUserDetails('${user.id}')">
+                        <i class="fas fa-eye"></i> View
+                    </button>
+                    ${user.status === 'pending' ? 
+                        `<button class="btn-action btn-approve" onclick="approveUser('${user.id}')">
+                            <i class="fas fa-check"></i> Approve
+                        </button>` : ''
+                    }
+                    <button class="btn-action btn-delete" onclick="deleteUser('${user.id}')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+}
+
+// Show/Hide Sections
+function showSection(sectionName) {
+    // Hide all sections
+    const sections = ['dashboardSection', 'usersSection', 'employersSection', 
+                     'jobsSection', 'reportsSection', 'analyticsSection', 'settingsSection'];
+    sections.forEach(section => {
+        const el = document.getElementById(section);
+        if (el) el.style.display = 'none';
+    });
+    
+    // Show selected section
+    const targetSection = document.getElementById(sectionName + 'Section');
+    if (targetSection) {
+        targetSection.style.display = 'block';
+        
+        // Update active nav item
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        event.currentTarget.classList.add('active');
+        
+        // Update page title
+        const pageTitle = document.querySelector('.page-title h1');
+        const pageSubtitle = document.querySelector('.page-title p');
+        
+        switch(sectionName) {
+            case 'dashboard':
+                pageTitle.textContent = 'Admin Dashboard';
+                pageSubtitle.textContent = 'Welcome back, System Administrator';
+                break;
+            case 'users':
+                pageTitle.textContent = 'User Management';
+                pageSubtitle.textContent = 'Manage all registered users';
+                loadUsersTable();
+                break;
+            case 'employers':
+                pageTitle.textContent = 'Employer Management';
+                pageSubtitle.textContent = 'Manage company accounts and verifications';
+                break;
+            case 'jobs':
+                pageTitle.textContent = 'Job Management';
+                pageSubtitle.textContent = 'Monitor and manage all job postings';
+                break;
+            case 'reports':
+                pageTitle.textContent = 'Reports & Issues';
+                pageSubtitle.textContent = 'Review and resolve user reports';
+                break;
+            case 'analytics':
+                pageTitle.textContent = 'Analytics';
+                pageSubtitle.textContent = 'System performance and statistics';
+                break;
+            case 'settings':
+                pageTitle.textContent = 'System Settings';
+                pageSubtitle.textContent = 'Configure platform settings';
+                break;
+        }
+    }
+}
+
+// User Management Functions
+function viewUserDetails(userId) {
+    const user = usersData.find(u => u.id === userId);
+    if (!user) return;
+    
+    const modalContent = document.getElementById('userModalContent');
+    modalContent.innerHTML = `
+        <div style="margin-bottom: 25px;">
+            <h3 style="color: #333; margin-bottom: 15px;">User Information</h3>
+            <div style="background: #f8fafc; padding: 20px; border-radius: 12px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <strong>User ID:</strong>
+                        <p>#${user.id}</p>
+                    </div>
+                    <div>
+                        <strong>Status:</strong>
+                        <p><span class="status-badge ${user.status === 'active' ? 'status-active' : 
+                            user.status === 'pending' ? 'status-pending' : 'status-blocked'}">
+                            ${user.status === 'active' ? 'Active' : 
+                             user.status === 'pending' ? 'Pending' : 'Blocked'}
+                        </span></p>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <strong>Full Name:</strong>
+                        <p>${user.name}</p>
+                    </div>
+                    <div>
+                        <strong>Email:</strong>
+                        <p>${user.email}</p>
+                    </div>
+                    <div>
+                        <strong>Phone:</strong>
+                        <p>${user.phone}</p>
+                    </div>
+                    <div>
+                        <strong>Joined Date:</strong>
+                        <p>${user.joined}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 15px; margin-top: 25px;">
+            <button class="btn-action btn-edit" style="flex: 1; padding: 12px;">
+                <i class="fas fa-edit"></i> Edit User
+            </button>
+            <button class="btn-action btn-delete" style="flex: 1; padding: 12px;" onclick="deleteUser('${user.id}')">
+                <i class="fas fa-trash"></i> Delete User
+            </button>
+            ${user.status !== 'active' ? 
+                `<button class="btn-action btn-approve" style="flex: 1; padding: 12px;" onclick="approveUser('${user.id}')">
+                    <i class="fas fa-check"></i> Approve User
+                </button>` : ''
+            }
+        </div>
+    `;
+    
+    document.getElementById('userModal').style.display = 'flex';
+}
+
+function closeUserModal() {
+    document.getElementById('userModal').style.display = 'none';
+}
+
+function approveUser(userId) {
+    if (confirm(`Approve user ${userId}?`)) {
+        const user = usersData.find(u => u.id === userId);
+        if (user) {
+            user.status = 'active';
+            alert(`User ${userId} approved successfully!`);
+            loadUsersTable();
+            closeUserModal();
+        }
+    }
+}
+
+function deleteUser(userId) {
+    if (confirm(`Are you sure you want to delete user ${userId}? This action cannot be undone.`)) {
+        const index = usersData.findIndex(u => u.id === userId);
+        if (index !== -1) {
+            usersData.splice(index, 1);
+            alert(`User ${userId} deleted successfully!`);
+            loadUsersTable();
+            closeUserModal();
+        }
+    }
+}
+
+function exportUsers() {
+    alert('Exporting user data... (This would download a CSV file in a real application)');
+}
+
+// Logout function
+function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        // In a real app, clear admin session/token
+        window.location.href = 'index.html';
+    }
+}
+
+// Close modal when clicking outside
+window.addEventListener('click', function(event) {
+    const modal = document.getElementById('userModal');
+    if (event.target === modal) {
+        closeUserModal();
+    }
+});
+
+// Initialize dashboard
+loadUsersTable();
+</script>
+</body>
+</html>

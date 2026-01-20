@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Employer Dashboard – UDHOGIX</title>
+
+<link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #eef7ff;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 35px;
+  background: white;
+  border-bottom: 2px solid #0288d1;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #01579b;
+}
+
+/* PROFILE DROPDOWN */
+.profile {
+  position: relative;
+  cursor: pointer;
+}
+
+.profile i {
+  font-size: 22px;
+  color: #01579b;
+}
+
+.dropdown {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  padding: 10px;
+  display: none;
+}
+
+.dropdown a {
+  display: block;
+  padding: 8px 12px;
+  color: #01579b;
+  text-decoration: none;
+}
+
+.dropdown a:hover {
+  background: #eef7ff;
+}
+
+/* DASHBOARD MAIN */
+.dashboard-container {
+  width: 90%;
+  margin: 30px auto;
+}
+
+/* CARDS */
+.card-row {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  width: 260px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  position: relative;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card i {
+  font-size: 32px;
+  color: #0288d1;
+  position: absolute;
+  top: 18px;
+  right: 20px;
+}
+
+.card h3 {
+  font-size: 18px;
+  color: #01579b;
+}
+
+.card p {
+  font-size: 34px;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #0288d1;
+}
+
+/* TABLE WRAPPER */
+.table-box {
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* SEARCH + FILTER ROW */
+.table-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.search-bar {
+  padding: 10px 14px;
+  width: 220px;
+  border: 1px solid #88c4f2;
+  border-radius: 10px;
+}
+
+.filter {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #88c4f2;
+}
+
+/* JOB TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 12px;
+  color: white;
+  background: #0288d1;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.action-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  font-size: 13px;
+  margin-right: 5px;
+}
+
+.edit { background: #0288d1; }
+.delete { background: crimson; }
+
+.add-job-btn {
+  background: linear-gradient(to right, #0288d1, #01579b);
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+.add-job-btn:hover{
+  opacity: 0.9;
+}
+
+/* RIGHT SIDE SLIDE PANEL */
+.review-panel {
+  width: 380px;
+  height: 100vh;
+  background: white;
+  position: fixed;
+  top: 0;
+  right: -400px;
+  box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+  padding: 25px;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.review-panel h2 {
+  color: #01579b;
+  margin-bottom: 10px;
+}
+
+.close-btn {
+  background: crimson;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.review-item {
+  background: #eef7ff;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">UDHOGIX Employer</div>
+
+  <div style="display:flex; align-items:center; gap:20px;">
+    <button class="add-job-btn" onclick="location.href='post-job.html'">+ Post New Job</button>
+
+    <div class="profile" onclick="toggleDropdown()">
+      <i class="fa-solid fa-user-circle"></i>
+
+      <div id="dropdown" class="dropdown">
+        <a href="#">Profile Settings</a>
+        <a href="#">Logout</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT SIDE PENDING REVIEW PANEL -->
+<div id="reviewPanel" class="review-panel">
+  <button class="close-btn" onclick="closeReview()">Close</button>
+  <h2>Pending Reviews</h2>
+
+  <div class="review-item">⚡ Applicant: Rohan Sharma – Frontend Intern</div>
+  <div class="review-item">⚡ Applicant: Simran Kaur – Backend Developer</div>
+  <div class="review-item">⚡ Applicant: Yusuf Khan – HR Intern</div>
+  <div class="review-item">⚡ Applicant: Priya Verma – Web Designer</div>
+  <div class="review-item">⚡ Applicant: Amit Patel – Data Analyst</div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard-container">
+
+  <!-- CARDS -->
+  <div class="card-row">
+
+    <div class="card">
+      <i class="fa-solid fa-briefcase"></i>
+      <h3>Total Jobs Posted</h3>
+      <p>12</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-users"></i>
+      <h3>Total Applications</h3>
+      <p>48</p>
+    </div>
+
+    <div class="card">
+      <i class="fa-solid fa-circle-check"></i>
+      <h3>Active Jobs</h3>
+      <p>5</p>
+    </div>
+
+    <div class="card" onclick="openReview()">
+      <i class="fa-solid fa-clock"></i>
+      <h3>Pending Reviews</h3>
+      <p>7</p>
+    </div>
+
+  </div>
+
+  <!-- JOB LIST -->
+  <div class="table-box">
+
+    <div class="table-head">
+      <h2 style="color:#01579b;">Your Job Listings</h2>
+
+      <div>
+        <input class="search-bar" type="text" placeholder="Search Job...">
+        <select class="filter">
+          <option>All</option>
+          <option>Active</option>
+          <option>Closed</option>
+        </select>
+      </div>
+    </div>
+
+    <table>
+      <tr>
+        <th>Job Title</th>
+        <th>Applicants</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+
+      <tr>
+        <td>Frontend Intern</td>
+        <td>22</td>
+        <td>Active</td>
+        <td>
+          <button class="action-btn edit">Edit</button>
+          <button class="action-btn delete" onclick="confirmDelete()">Delete</button>
+        </td>
+      </tr>
+
+      <tr>
+        <td>Backend Developer</td>
+        <td>15</td>
+        <td>Closed</td>
+        <td>
+          <button class="action-btn edit">Edit</button>
+          <button class="action-btn delete" onclick="confirmDelete()">Delete</button>
+        </td>
+      </tr>
+
+      <tr>
+        <td>HR Intern</td>
+        <td>11</td>
+        <td>Active</td>
+        <td>
+          <button class="action-btn edit">Edit</button>
+          <button class="action-btn delete" onclick="confirmDelete()">Delete</button>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+
+</div>
+
+<script>
+function toggleDropdown(){
+  let menu = document.getElementById("dropdown");
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+function confirmDelete(){
+  if(confirm("Are you sure you want to delete this job?")){
+    alert("Job Deleted!");
+  }
+}
+
+/* OPEN & CLOSE PENDING REVIEW PANEL */
+function openReview(){
+  document.getElementById("reviewPanel").style.right = "0";
+}
+
+function closeReview(){
+  document.getElementById("reviewPanel").style.right = "-400px";
+}
+</script>
+
+</body>
+</html>
+
